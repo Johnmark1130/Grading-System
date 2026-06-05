@@ -1,0 +1,394 @@
+:root {
+  --primary: #1a3a5f;
+  --primary-dark: #0d2438;
+  --accent: #ff9e1b;
+  --accent-light: #ffc266;
+  --light: #ffffff;
+  --dark: #2d3748;
+  --gray: #e2e8f0;
+  --gray-light: #f7fafc;
+  --success: #48bb78;
+  --warning: #ed8936;
+  --danger: #e53e3e;
+  --info: #4299e1;
+  --transition: all 0.3s ease;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --radius: 10px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  color: var(--dark);
+  background: linear-gradient(135deg, #f5f7fa, #e4edf5);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header & Navigation */
+header {
+  background: linear-gradient(to right, var(--primary), var(--primary-dark));
+  color: var(--light);
+  padding: 15px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  font-size: 1.8rem;
+  color: var(--accent);
+}
+
+.logo-text {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.logo-text span {
+  color: var(--accent);
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav-item,
+.logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--light);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.logout-btn {
+  background: var(--accent);
+}
+
+.logout-btn:hover {
+  background: var(--accent-light);
+  transform: translateY(-2px);
+}
+
+/* Layout */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 20px;
+}
+
+.container {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.sidebar {
+  background: var(--light);
+  width: 100%;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.main-content {
+  flex: 1;
+  padding: 25px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+h1 {
+  color: var(--primary);
+  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.6rem;
+}
+
+/* Dashboard Components */
+.welcome-banner {
+  background: linear-gradient(to right, var(--primary), var(--primary-dark));
+  color: var(--light);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.welcome-text h1 {
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+}
+
+.welcome-text p {
+  opacity: 0.9;
+  max-width: 100%;
+}
+
+.date-display {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 12px 15px;
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.current-date {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.current-time {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--light);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  transition: var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--gray);
+  padding-bottom: 12px;
+  margin-bottom: 15px;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.card-title i {
+  color: var(--accent);
+}
+
+.view-all {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.view-all:hover {
+  color: var(--accent);
+}
+
+/* Profile */
+.profile-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+@media (max-width: 768px) {
+  .profile-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.profile-section {
+  background: white;
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.password-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 100%;
+}
+
+.password-form input {
+  padding: 12px 15px;
+  border: 1px solid var(--gray);
+  border-radius: 6px;
+  font-size: 1rem;
+  width: 100%;
+}
+
+.password-form button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+  width: fit-content;
+}
+
+.password-form button:hover {
+  background: var(--accent-light);
+  transform: translateY(-2px);
+}
+
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: var(--primary-dark);
+}
+
+.input-group {
+  position: relative;
+}
+
+.success {
+  background: #e6ffed;
+  color: var(--primary);
+  padding: 10px;
+  border-left: 5px solid #48bb78;
+  margin-bottom: 15px;
+}
+
+.error {
+  background: #ffe5e5;
+  color: #5a0b0b;
+  padding: 10px;
+  border-left: 5px solid #e53e3e;
+  margin-bottom: 15px;
+}
+
+/* Table */
+.grades-table-container {
+  overflow-x: auto;
+}
+
+.grades-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  min-width: 600px;
+}
+
+.grades-table th,
+.grades-table td {
+  padding: 10px;
+  border: 1px solid var(--gray);
+  text-align: center;
+}
+
+.grades-table th {
+  background: var(--gray-light);
+  color: var(--dark);
+  font-weight: 600;
+}
+
+/* Footer */
+footer {
+  background: var(--primary-dark);
+  color: white;
+  padding: 12px;
+  text-align: center;
+  margin-top: auto;
+  font-size: 0.9rem;
+}
+
+/* Small Screens */
+@media (max-width: 576px) {
+  .logo-text {
+    font-size: 1.2rem;
+  }
+
+  .logo-icon {
+    font-size: 1.4rem;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+
+  .card-title {
+    font-size: 1.1rem;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  .view-all {
+    font-size: 0.85rem;
+  }
+
+  .grades-table {
+    font-size: 0.85rem;
+  }
+
+  .nav-menu {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .nav-item,
+  .logout-btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
